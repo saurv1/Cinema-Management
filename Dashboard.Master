@@ -1,0 +1,89 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Dashboard.master.cs" Inherits="CinemaManagment.DashboardMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - CineBook</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Custom Dashboard CSS -->
+    <link href="~/Content/Dashboard.css" rel="stylesheet" runat="server" />
+    
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager runat="server">
+            <Scripts>
+                <asp:ScriptReference Name="jquery" />
+            </Scripts>
+        </asp:ScriptManager>
+
+        <div class="dashboard-container">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">
+                        <div class="logo-icon">
+                            <i class="fa-solid fa-film" style="color: white; font-size: 1.2rem;"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>CineBook</h1>
+                            <p>Theater Management</p>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="Default.aspx" class="sidebar-link active">
+                        <i class="fa-solid fa-table-columns"></i> Dashboard
+                    </a>
+                    <a href="Users.aspx" class="sidebar-link">
+                        <i class="fa-solid fa-users"></i> Users
+                    </a>
+                    <a href="TheaterHalls.aspx" class="sidebar-link">
+                        <i class="fa-solid fa-building"></i> Theater Halls
+                    </a>
+                    <a href="Movies.aspx" class="sidebar-link">
+                        <i class="fa-solid fa-clapperboard"></i> Movies
+                    </a>
+                    <a href="Showtimes.aspx" class="sidebar-link">
+                        <i class="fa-solid fa-clock"></i> Showtimes
+                    </a>
+                    <a href="Tickets.aspx" class="sidebar-link">
+                        <i class="fa-solid fa-ticket"></i> Tickets
+                    </a>
+                    <a href="Holidays.aspx" class="sidebar-link">
+                        <i class="fa-solid fa-calendar-alt"></i> Holidays
+                    </a>
+                    <a href="UserTicketsReport.aspx" class="sidebar-link">
+                        <i class="fa-solid fa-file-invoice"></i> User Tickets Report
+                    </a>
+                    <a href="TheaterMovies.aspx" class="sidebar-link">
+                        <i class="fa-solid fa-film"></i> Theater Movies
+                    </a>
+                    <a href="OccupancyReport.aspx" class="sidebar-link">
+                        <i class="fa-solid fa-chart-line"></i> Occupancy Report
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
+        </div>
+    </form>
+</body>
+</html>
